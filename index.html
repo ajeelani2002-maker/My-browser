@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Browser OS</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: white;
+}
+
+/* TOP BAR */
+#topbar {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #1c1c1c;
+}
+
+#input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+}
+
+/* BUTTONS */
+button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #4CAF50;
+    color: white;
+}
+
+button:hover {
+    background: #3e8e41;
+}
+
+/* MAIN AREA */
+#browser, #notepad {
+    width: 100%;
+    height: calc(100vh - 60px);
+}
+
+/* FAKE BROWSER SCREEN */
+#browser {
+    display: block;
+    padding: 20px;
+    background: #111;
+}
+
+/* NOTEPAD */
+#notepad {
+    display: none;
+}
+
+textarea {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 16px;
+    resize: none;
+}
+
+/* PAGE CARD */
+.card {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+    <input id="input" placeholder="Search or enter URL...">
+    <button onclick="go()">Go</button>
+    <button onclick="search()">Search</button>
+    <button onclick="toggleNotepad()">Notepad</button>
+</div>
+
+<!-- BROWSER VIEW -->
+<div id="browser">
+    <h2>🌐 Mini Browser</h2>
+    <div class="card" id="page">
+        Welcome! Type something above.
+    </div>
+</div>
+
+<!-- NOTEPAD -->
+<div id="notepad">
+    <textarea placeholder="Write your notes here..."></textarea>
+</div>
+
+<script>
+let input = document.getElementById("input");
+let page = document.getElementById("page");
+
+let browser = document.getElementById("browser");
+let notepad = document.getElementById("notepad");
+
+/* FAKE DATABASE */
+const sites = {
+    google: "🔵 Google (FAKE)\nSearch anything instantly.",
+    youtube: "▶ YouTube (FAKE)\nWatch videos online.",
+    roblox: "🟥 Roblox (FAKE)\nPlay games with friends.",
+    wikipedia: "📚 Wikipedia (FAKE)\nFree knowledge encyclopedia."
+};
+
+/* OPEN URL */
+function go() {
+    let val = input.value.toLowerCase();
+
+    if (sites[val]) {
+        page.innerText = sites[val];
+    }
+    else if (val.includes("http") || val.includes(".com")) {
+        page.innerText =
+        "🌐 Trying to load:\n\n" + val +
+        "\n\n⚠ Real websites cannot be fully displayed inside this mini browser.";
+    }
+    else {
+        page.innerText = "❌ Page not found. Try: google, youtube, roblox, wikipedia";
+    }
+}
+
+/* SEARCH MODE */
+function search() {
+    let q = input.value;
+    page.innerText =
+    "🔎 Search results for: " + q +
+    "\n\n- Result 1 (fake)\n- Result 2 (fake)\n- Result 3 (fake)";
+}
+
+/* TOGGLE NOTEPAD */
+function toggleNotepad() {
+    if (notepad.style.display === "none") {
+        notepad.style.display = "block";
+        browser.style.display = "none";
+    } else {
+        notepad.style.display = "none";
+        browser.style.display = "block";
+    }
+}
+</script>
+
+</body>
+  </html>
